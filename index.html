@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairLens AI - Identify Hidden Biases</title>
+    <meta name="description" content="AI-powered system to audit text and ensure fairness by identifying hidden biases related to gender, age, language, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="ph ph-aperture logo-icon"></i>
+                <h1>FairLens <span>AI</span></h1>
+            </div>
+            <p class="subtitle">Auditing decisions for a fairer future.</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section id="input-section" class="card fade-in active">
+                <div class="card-header">
+                    <h2><i class="ph ph-text-align-left"></i> Text to Analyze</h2>
+                    <button id="load-sample-btn" class="text-btn">Load Sample</button>
+                </div>
+                <textarea id="text-input" placeholder="Paste your text here (e.g., job description, performance review, resume...)" rows="8"></textarea>
+                <div class="actions">
+                    <button id="clear-btn" class="secondary-btn"><i class="ph ph-trash"></i> Clear</button>
+                    <button id="analyze-btn" class="primary-btn"><i class="ph ph-magic-wand"></i> Standard Audit</button>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading-section" class="card hidden">
+                <div class="loader-content">
+                    <div class="spinner"></div>
+                    <h3 id="loading-text">Analyzing text semantics...</h3>
+                    <p>Detecting linguistic biases and edge cases.</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden">
+                
+                <div class="metrics-grid">
+                    <div class="card score-card">
+                        <h2>Fairness Score</h2>
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="progress" id="score-circle" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <div class="score-value">
+                                <span id="score-number">0</span><span class="percent">%</span>
+                            </div>
+                        </div>
+                        <p id="score-label" class="score-label">Neutral</p>
+                    </div>
+
+                    <div class="card text-analysis-card">
+                        <h2>Document Analysis</h2>
+                        <div id="highlighted-text" class="highlighted-text-container">
+                            <!-- Text will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card findings-card">
+                    <h2><i class="ph ph-warning-circle"></i> Identified Biases</h2>
+                    <div id="findings-list" class="findings-list">
+                        <!-- Issue cards will be appended here -->
+                    </div>
+                </div>
+
+                <div class="card summary-card">
+                    <h2><i class="ph ph-target"></i> Overall Assessment</h2>
+                    <div class="summary-content">
+                        <div class="summary-section">
+                            <h3><i class="ph ph-brain"></i> Explanation</h3>
+                            <p id="summary-explanation" class="text-white"><!-- Text injected --></p>
+                        </div>
+                        <div class="summary-section improved-section">
+                            <h3><i class="ph ph-check-circle"></i> Improved Version</h3>
+                            <p id="summary-improved"><!-- Text injected --></p>
+                        </div>
+                        <div class="summary-section">
+                            <h3><i class="ph ph-lightbulb"></i> Recommendation</h3>
+                            <p id="summary-recommendation" class="text-white"><!-- Text injected --></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button id="reset-btn" class="primary-btn outline"><i class="ph ph-arrow-u-up-left"></i> Run New Audit</button>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>FairLens AI is an auditing tool. AI decisions should be reviewed by humans.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
